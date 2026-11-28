@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b4ex8wovu5ifm" path="res://player/fem_player.gd" id="1_82524"]
 [ext_resource type="Texture2D" uid="uid://8d5hgcpa6hvt" path="res://assets/sprites/femplayer.png" id="2_68afk"]
 [ext_resource type="PackedScene" uid="uid://b83pisibaaepe" path="res://Scenes/ui/health_bar.tscn" id="3_3dfim"]
+[ext_resource type="PackedScene" uid="uid://by7bm2120g6ls" path="res://player/shooting.tscn" id="4_bvgdq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_di44l"]
 atlas = ExtResource("2_68afk")
@@ -357,3 +358,6 @@ offset_top = -0.08800125
 offset_right = 0.3199463
 offset_bottom = 0.10399628
 grow_vertical = 1
+
+[node name="Shooting" parent="." unique_id=1680507428 instance=ExtResource("4_bvgdq")]
+position = Vector2(9, -15)

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cn7ok2mdhd8qg" path="res://npc_enemy/npc_enemy.gd" id="1_ktav4"]
 [ext_resource type="PackedScene" uid="uid://dmf01t5ttat73" path="res://Scenes/killzone/killzone.tscn" id="3_as066"]
 [ext_resource type="PackedScene" uid="uid://bvwtj1ksd8vmg" path="res://Scenes/ui/dialogue/text_bubble.tscn" id="4_e1vpc"]
+[ext_resource type="PackedScene" uid="uid://bmx2fopftorqo" path="res://npc_enemy/npc_bullet.tscn" id="5_3tfy1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
 radius = 6.0
@@ -37,3 +38,6 @@ offset_left = 31.0
 offset_top = 405.0
 offset_right = 29.639893
 offset_bottom = 402.456
+
+[node name="NpcBullet" parent="." unique_id=1081627145 instance=ExtResource("5_3tfy1")]
+position = Vector2(-3, -9)

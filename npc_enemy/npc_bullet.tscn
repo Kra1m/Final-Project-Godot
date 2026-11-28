@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bmx2fopftorqo"]
+
+[ext_resource type="Script" uid="uid://d2wyte28rjxxh" path="res://npc_enemy/npc_bullet.gd" id="1_fhb6b"]
+[ext_resource type="Texture2D" uid="uid://begfhnfomkqk3" path="res://assets/sprites/pixilart-drawing.png" id="2_sgdae"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qwqyf"]
+size = Vector2(14, 10)
+
+[node name="NpcBullet" type="Area2D" unique_id=1081627145]
+collision_mask = 2
+script = ExtResource("1_fhb6b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=732494074]
+z_index = 5
+texture = ExtResource("2_sgdae")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1009786609]
+position = Vector2(-7, 0)
+shape = SubResource("RectangleShape2D_qwqyf")

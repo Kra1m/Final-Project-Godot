@@ -7,7 +7,11 @@ var current_dir = "none"
 @onready var health_bar: Control = $CanvasLayer/HealthBar
 
 var show_health_bar = true
+
 var can_move: bool = false
+
+signal shot_fired
+var can_shoot: bool = false
 
 func _ready() -> void:
 	$AnimatedSprite2D.play("idle_front")
@@ -15,8 +19,16 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if can_move: 
 		player_movements(delta)
-	
+		
 
+func _unhandled_key_input(event: InputEvent) -> void:
+	if (event.is_action_pressed("interact")) and can_shoot:
+		can_shoot = false
+		var bullet = $Shooting.shoot()
+		bullet.finished.connect(_on_bullet_finished)
+
+func _on_bullet_finished():
+	shot_fired.emit()
 
 func player_movements(_delta):
 	if Input.is_action_pressed("forward"):

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ctivm3bd5aid3"]
+
+[ext_resource type="Script" uid="uid://d2wyte28rjxxh" path="res://npc_enemy/npc_bullet.gd" id="1_2spcb"]
+[ext_resource type="Texture2D" uid="uid://begfhnfomkqk3" path="res://assets/sprites/pixilart-drawing.png" id="1_8qn72"]
+[ext_resource type="Script" uid="uid://c32ku135hmif7" path="res://Scenes/killzone/killzone.gd" id="3_qytyr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qwqyf"]
+size = Vector2(14, 10)
+
+[node name="Npc_shoots" type="Node2D" unique_id=1497963771]
+
+[node name="NpcBullet" type="Area2D" parent="." unique_id=597587904]
+script = ExtResource("1_2spcb")
+
+[node name="Sprite2D" type="Sprite2D" parent="NpcBullet" unique_id=777744480]
+texture = ExtResource("1_8qn72")
+
+[node name="Killzone" type="Area2D" parent="NpcBullet" unique_id=142999741]
+script = ExtResource("3_qytyr")
+metadata/_custom_type_script = "uid://c32ku135hmif7"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcBullet/Killzone" unique_id=264738220]
+position = Vector2(-8, 0)
+shape = SubResource("CircleShape2D_4kxuq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcBullet" unique_id=2138100174]
+position = Vector2(-7, 0)
+shape = SubResource("RectangleShape2D_qwqyf")

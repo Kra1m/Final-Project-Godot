@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dy5dbgn8hhp57"]
+
+[ext_resource type="Script" uid="uid://dcst8m8my4yn3" path="res://player/player_bullet.gd" id="1_kivcs"]
+[ext_resource type="Texture2D" uid="uid://drycw7nxreu8d" path="res://assets/sprites/mc_attacks.png" id="2_hmwsk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kxuq"]
+radius = 5.0
+height = 18.0
+
+[node name="Laser" type="Area2D" unique_id=1792902990]
+script = ExtResource("1_kivcs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1366930918]
+texture = ExtResource("2_hmwsk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1349904461]
+position = Vector2(-1, 0)
+shape = SubResource("CapsuleShape2D_4kxuq")

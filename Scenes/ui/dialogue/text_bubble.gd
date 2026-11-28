@@ -2,6 +2,8 @@ extends Control
 
 class_name Text_bubble
 
+signal dialogue_finished
+
 @onready var controls: Control_of_options
 
 @onready var can_see_textbubble = get_node(".")
@@ -41,6 +43,8 @@ func next_script():
 		d_active = false
 		can_see_textbubble.visible = false
 		print("dialogue ended")
+		dialogue_finished.emit()
+		
 		return
 	
 	$Panel/MarginContainer/VBoxContainer/Name.text = dialogue[current_dialogue_id]['name']
