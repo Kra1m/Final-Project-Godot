@@ -3,7 +3,36 @@
 [ext_resource type="Script" uid="uid://b4ex8wovu5ifm" path="res://player/fem_player.gd" id="1_82524"]
 [ext_resource type="Texture2D" uid="uid://8d5hgcpa6hvt" path="res://assets/sprites/femplayer.png" id="2_68afk"]
 [ext_resource type="PackedScene" uid="uid://b83pisibaaepe" path="res://Scenes/ui/health_bar.tscn" id="3_3dfim"]
+[ext_resource type="PackedScene" uid="uid://otca0osbt6tm" path="res://Scenes/ui/restart.tscn" id="4_28kpr"]
 [ext_resource type="PackedScene" uid="uid://by7bm2120g6ls" path="res://player/shooting.tscn" id="4_bvgdq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_reqg2"]
+atlas = ExtResource("2_68afk")
+region = Rect2(48, 1152, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvgdq"]
+atlas = ExtResource("2_68afk")
+region = Rect2(96, 1056, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28kpr"]
+atlas = ExtResource("2_68afk")
+region = Rect2(144, 1056, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6wjh"]
+atlas = ExtResource("2_68afk")
+region = Rect2(96, 1104, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xl4vn"]
+atlas = ExtResource("2_68afk")
+region = Rect2(144, 1104, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atneo"]
+atlas = ExtResource("2_68afk")
+region = Rect2(0, 1152, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74qck"]
+atlas = ExtResource("2_68afk")
+region = Rect2(48, 1152, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_di44l"]
 atlas = ExtResource("2_68afk")
@@ -167,6 +196,37 @@ region = Rect2(144, 144, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_reqg2")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bvgdq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28kpr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6wjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xl4vn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atneo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74qck")
+}],
+"loop": 0,
+"name": &"dying",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_di44l")
@@ -339,8 +399,7 @@ script = ExtResource("1_82524")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=586915690]
 position = Vector2(0, -17)
 sprite_frames = SubResource("SpriteFrames_4kxuq")
-animation = &"idle_right"
-frame_progress = 0.5218252
+animation = &"dead"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1381459826]
 position = Vector2(0, -9)
@@ -358,6 +417,8 @@ offset_top = -0.08800125
 offset_right = 0.3199463
 offset_bottom = 0.10399628
 grow_vertical = 1
+
+[node name="Restart" parent="CanvasLayer" unique_id=1382083579 instance=ExtResource("4_28kpr")]
 
 [node name="Shooting" parent="." unique_id=1680507428 instance=ExtResource("4_bvgdq")]
 position = Vector2(9, -15)

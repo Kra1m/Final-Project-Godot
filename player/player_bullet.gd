@@ -10,6 +10,7 @@ var already_finished: bool = false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	$VisibleOnScreenNotifier2D.screen_exited.connect(_on_visible_on_screen_notifier_2d_screen_exited)
 	
 func _physics_process(delta: float) -> void:
 	global_position += direction * SPEED * delta

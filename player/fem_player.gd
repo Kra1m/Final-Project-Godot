@@ -5,10 +5,14 @@ const SPEED = 200
 var current_dir = "none"
 
 @onready var health_bar: Control = $CanvasLayer/HealthBar
+@onready var restart: Restart = $CanvasLayer/Restart
+@onready var control: Control_of_options = $"../CanvasLayer/Control"
+
 
 var show_health_bar = true
-
 var can_move: bool = false
+
+var no_hp: bool = false
 
 signal shot_fired
 var can_shoot: bool = false
@@ -19,13 +23,21 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if can_move: 
 		player_movements(delta)
-		
+	if no_hp:
+		player_is_dead()
+
+func player_is_dead():
+	$AnimatedSprite2D.play("dead")
+	can_move = false
+	restart.visible = true
+	control.visible = false
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("interact")) and can_shoot:
 		can_shoot = false
 		var bullet = $Shooting.shoot()
 		bullet.finished.connect(_on_bullet_finished)
+		
 
 func _on_bullet_finished():
 	shot_fired.emit()
