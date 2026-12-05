@@ -14,6 +14,7 @@ var bullet_delay : float = 0.7
 var hp: int = 100
 
 func _ready() -> void:
+	$Sprite2D.play("idle")
 	killing_zone.damage = 10
 
 var start_dialogue = false
